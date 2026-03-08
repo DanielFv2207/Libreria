@@ -1,3 +1,36 @@
+// Blockchain Implementation
+class Block {
+    constructor(index, data, previousHash = '') {
+        this.index = index;
+        this.date = new Date();
+        this.data = data;
+        this.previousHash = previousHash;
+        this.hash = this.createHash();
+    }
+    createHash() {
+        return CryptoJS.SHA256(this.index + this.date + JSON.stringify(this.data) + this.previousHash).toString();
+    }
+}
+
+class Blockchain {
+    constructor(genesis) {
+        this.chain = [this.createFirstBlock(genesis)];
+    }
+    createFirstBlock(genesis) {
+        return new Block(0, genesis);
+    }
+    getLastBlock() {
+        return this.chain[this.chain.length - 1];
+    }
+    addBlock(data) {
+        let prevBlock = this.getLastBlock();
+        let block = new Block(prevBlock.index + 1, data, prevBlock.hash);
+        this.chain.push(block);
+    }
+}
+
+let calciCoin = new Blockchain('Info Genesis - Libreria');
+
 // Book Data
 let books = [
     { id: 1, title: "Ecos del Futuro", author: "Julian Drax", price: 24.99, category: "sci-fi", image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80", type: "new" },
@@ -186,11 +219,25 @@ sellForm.addEventListener('submit', (e) => {
             type: "used"
         };
 
+        // Add book to the store
         books.unshift(newBook);
         renderBooks();
         sellForm.reset();
         sellModal.style.display = 'none';
         alert('¡Tu libro ha sido publicado exitosamente!');
+
+        // Add transaction to the blockchain
+        calciCoin.addBlock({
+            type: 'SELL_BOOK',
+            book: {
+                id: newBook.id,
+                title: newBook.title,
+                author: newBook.author,
+                price: newBook.price
+            }
+        });
+        console.log("Blockchain updated:");
+        console.log(JSON.stringify(calciCoin.chain, null, 2));
     };
 
     if (imageFile) {

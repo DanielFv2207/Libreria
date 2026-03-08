@@ -103,11 +103,13 @@ nav .container {
 .hero {
     padding: 12rem 0 8rem;
     text-align: center;
-    background:
-        radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.03), transparent),
-        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.03), transparent);
+    background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('img/libros.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     position: relative;
     overflow: hidden;
+    color: white;
 }
 
 .hero h1 {
@@ -115,16 +117,18 @@ nav .container {
     font-weight: 800;
     margin-bottom: 1.5rem;
     line-height: 1.1;
-    color: var(--text-main);
+    color: white;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     animation: fadeInUp 0.8s ease-out;
 }
 
 .hero p {
     font-size: 1.25rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.9);
     max-width: 650px;
     margin: 0 auto 3rem;
     font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .btn {
